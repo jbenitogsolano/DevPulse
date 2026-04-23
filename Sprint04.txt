@@ -1,0 +1,13 @@
+Sprint 4: UI Avanzada y Automatización
+
+"Finaliza con el Sprint 4 para pulir la experiencia de usuario y automatizar el flujo.
+
+* Visualización Dinámica: Aplica estilos a las tarjetas para que muestren un borde o badge con el color del semáforo (Verde, Amarillo, Rojo).
+
+* Feedback Visual: Agrega un Tool-tip que detalle el porcentaje exacto de adelanto o retraso respecto al cronograma al pasar el cursor.
+
+* Progreso Automático: Configura el sistema para que el campo desarrollo del proyecto se actualice automáticamente basándose en el porcentaje de sus actividades en estado 'FINALIZADO'.
+
+* QA Técnico: Realiza pruebas de persistencia en SQLite, garantizando que los cálculos de fechas (strings o integers) funcionen correctamente.
+
+* Estética: Asegura que el diseño sea responsivo y profesional."

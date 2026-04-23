@@ -1,0 +1,11 @@
+Sprint 3: Inteligencia de Negocio y Organización
+
+"Desarrolla el Sprint 3 centrado en la inteligencia del sistema y la prevención de burnout.
+
+* Algoritmo de Salud: Implementa la lógica del Semáforo de Salud calculando el progreso esperado con la fórmula:
+$$ProgresoEsperado = \frac{FechaActual - FechaInicio}{FechaFin - FechaInicio}$$.
+
+* Lógica de Colores: Clasifica el proyecto como Verde si el desarrollo es igual o mayor al esperado; Amarillo si el retraso es menor al 15%; y Rojo si el retraso supera el 15% o la fecha ha vencido.
+
+* Carga Cognitiva: Crea una validación que sume el tiempoAsignado de todos los proyectos activos; si supera el 80%, muestra una alerta de 'Riesgo de Saturación'.
+* Navegación: Organiza el dashboard en pestañas 'Activos' (para estados abiertos) e 'Histórico' (para el estado Cerrado), moviendo los proyectos automáticamente al cerrarlos."

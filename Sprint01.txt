@@ -1,0 +1,8 @@
+Sprint 1: Cimientos y Gestión de Proyectos
+
+"Actúa como un desarrollador Fullstack Senior para ejecutar el Sprint 1: Cimientos.
+* Configuración: Inicializa un proyecto con Node.js y Express, integrando SQLite como base de datos local mediante Sequelize o Prisma.
+* Modelo de Datos: Define la entidad Proyecto con los campos: nombre (texto), descripcion (textarea), fechaInicio (date), fechaFin (date), estado (Enum: En Espera, En Proceso, Revision, Soporte, Cerrado), y tiempoAsignado (número para el porcentaje de jornada).
+* Automatización: Incluye los campos fechaCreacion (generado automáticamente) y desarrollo (con valor por defecto 0%).
+* API: Crea los endpoints POST /proyectos para registrar, GET /proyectos para listar y PUT /proyectos/:id para actualizar información.
+* Frontend: Diseña una interfaz limpia con un formulario para crear proyectos y una lista básica de tarjetas."
