@@ -1,0 +1,48 @@
+<div class="w3-container w3-card w3-margin-bottom" style="padding-bottom: 8px;">
+                        <div><strong>Nombre actividad</strong></div>
+                        <div><small>Descripcion de la actividad</small></div>
+                        <br>
+                        <div>
+                            <span class="w3-tag w3-teal">En Proceso</span>
+                            <span class="w3-tag w3-blue">Mediana</span>
+                            <button class="w3-btn w3-deep-orange w3-padding-small"
+                                style="float: right; padding: 0px 4px !important; border-radius: 4px;"
+                                onclick="cerrarTarea()">
+                                <small>CERRAR</small>
+                            </button>
+                            <!-- <span class="w3-tag w3-blue">More Later!</span>
+                            <span class="w3-tag w3-green">More Later!</span>
+                            <span class="w3-tag w3-yellow">More Later!</span>
+                            <span class="w3-tag w3-orange">More Later!</span>
+                            <span class="w3-tag w3-red">More Later!</span> -->
+                        </div>
+                        <br>
+                        <button onclick="accordionButtons('accordionComments')" class="w3-btn w3-block w3-pale-green">
+                            Comentarios
+                        </button>
+
+                        <div id="accordionComments" class="w3-hide w3-container w3-pale-green w3-serif"
+                            style="padding-bottom: 8px;">
+                            <div class="w3-card w3-padding">
+                                <div>25-12-2026</div>
+                                <div>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Asperiores cumque fuga
+                                    totam beatae reiciendis vel vitae inventore laboriosam modi ullam aut, ea, possimus
+                                    mollitia. Aliquid totam delectus incidunt. Doloribus, iste.</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="w3-card-4">
+                    <header class="w3-container w3-blue">
+                        <h5>${actividad.actividad}</h5>
+                    </header>
+                    <div class="w3-container">
+                        <p>${actividad.descripcion}</p>
+                    </div>
+                    <footer class="w3-container w3-blue">
+                        <button class="w3-button w3-blue" onclick="cerrarTarea()">
+                            📋 Cerrar
+                        </button>
+                    </footer>
+                </div>

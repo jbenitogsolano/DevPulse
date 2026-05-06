@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPulse - Gestión de Proyectos</title>
+    <link rel="stylesheet" href="public/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DevPulse</h1>
+            <p>Gestión de Proyectos</p>
+            <div class="header-actions">
+                <button class="btn btn-secondary btn-small" onclick="exportarDatos()">
+                    📥 Exportar Datos
+                </button>
+                <button class="btn btn-secondary btn-small" onclick="mostrarImportarModal()">
+                    📤 Importar Datos
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Lista de proyectos -->
+            <section class="projects-section">
+                <div class="section-header">
+                    <div class="section-nav">
+                        <h2 id="sectionTitle">Proyectos Activos</h2>
+                        <div class="nav-tabs">
+                            <button class="nav-tab active" id="activosTab" onclick="mostrarProyectosActivos()">
+                                📋 Activos
+                            </button>
+                            <button class="nav-tab" id="cerradosTab" onclick="mostrarProyectosCerrados()">
+                                📁 Cerrados
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="nuevoProyectoBtn" onclick="openCreateModal()">
+                        + Nuevo Proyecto
+                    </button>
+                </div>
+                <div id="projectsList" class="projects-grid">
+                    <!-- Los proyectos se cargarán aquí dinámicamente -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para crear proyecto -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nuevo Proyecto</h3>
+                <span class="close" onclick="closeCreateModal()">&times;</span>
+            </div>
+            <form id="proyectoForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre del Proyecto *</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fechaInicio">Fecha de Inicio</label>
+                        <input type="date" id="fechaInicio" name="fechaInicio">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fechaFin">Fecha de Fin</label>
+                        <input type="date" id="fechaFin" name="fechaFin">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado">
+                            <option value="En Espera">En Espera</option>
+                            <option value="En Proceso">En Proceso</option>
+                            <option value="Revision">Revisión</option>
+                            <option value="Soporte">Soporte</option>
+                            <option value="Finalizado">Finalizado</option>
+                            <option value="Cerrado">Cerrado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tiempoAsignado">Tiempo Asignado (%)</label>
+                        <input type="number" id="tiempoAsignado" name="tiempoAsignado" min="0" max="100">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCreateModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Crear Proyecto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para editar proyecto -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Proyecto</h3>
+                <span class="close" onclick="closeEditModal()">&times;</span>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editId" name="id">
+                
+                <div class="form-group">
+                    <label for="editNombre">Nombre del Proyecto *</label>
+                    <input type="text" id="editNombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editDescripcion">Descripción</label>
+                    <textarea id="editDescripcion" name="descripcion" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editFechaInicio">Fecha de Inicio</label>
+                        <input type="date" id="editFechaInicio" name="fechaInicio">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editFechaFin">Fecha de Fin</label>
+                        <input type="date" id="editFechaFin" name="fechaFin">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editEstado">Estado</label>
+                        <select id="editEstado" name="estado">
+                            <option value="En Espera">En Espera</option>
+                            <option value="En Proceso">En Proceso</option>
+                            <option value="Revision">Revisión</option>
+                            <option value="Soporte">Soporte</option>
+                            <option value="Finalizado">Finalizado</option>
+                            <option value="Cerrado">Cerrado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editTiempoAsignado">Tiempo Asignado (%)</label>
+                        <input type="number" id="editTiempoAsignado" name="tiempoAsignado" min="0" max="100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editDesarrollo">Desarrollo (%)</label>
+                    <input type="number" id="editDesarrollo" name="desarrollo" min="0" max="100">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Actualizar Proyecto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para gestionar actividades -->
+    <div id="actividadesModal" class="modal modal-large">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="actividadesModalTitle">Actividades del Proyecto</h3>
+                <span class="close" onclick="closeActividadesModal()">&times;</span>
+            </div>
+            
+            <!-- Panel colapsable para crear actividad -->
+            <div class="collapsible-panel">
+                <div class="panel-header" onclick="togglePanel('createActivityPanel')">
+                    <span>➕ Crear Nueva Actividad</span>
+                    <span class="panel-arrow">▼</span>
+                </div>
+                <div id="createActivityPanel" class="panel-content" style="display: none;">
+                    <form id="actividadForm">
+                        <input type="hidden" id="actividadProyectoId" name="proyectoId">
+                        
+                        <div class="form-group">
+                            <label for="actividadTitulo">Título de la Actividad *</label>
+                            <input type="text" id="actividadTitulo" name="titulo" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="actividadDescripcion">Descripción</label>
+                            <textarea id="actividadDescripcion" name="descripcion" rows="2"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="actividadEstado">Estado</label>
+                            <select id="actividadEstado" name="estado">
+                                <option value="PENDIENTE">⏳ Pendiente</option>
+                                <option value="EN_PROGRESO">🔄 En Progreso</option>
+                                <option value="DETENIDO">⏸️ Detenido</option>
+                                <option value="FINALIZADO">✅ Finalizado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions" style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #e5e7eb;">
+                            <button type="button" class="btn btn-secondary" onclick="resetActividadForm()">Limpiar</button>
+                            <button type="submit" class="btn btn-primary" style="background-color: #3b82f6; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500;">Crear Actividad</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Lista de actividades -->
+            <div class="actividades-container">
+                <div id="actividadesList" class="actividades-grid">
+                    <!-- Las actividades se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para notas rápidas de contexto -->
+    <div id="notaRapidaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="notaRapidaTitle">Nota de Contexto</h3>
+                <span class="close" onclick="closeNotaRapidaModal()">&times;</span>
+            </div>
+            
+            <form id="notaRapidaForm">
+                <input type="hidden" id="notaActividadId" name="actividadId">
+                <input type="hidden" id="notaRazon" name="razon">
+                
+                <div class="form-group">
+                    <label for="notaContenido">Describe el motivo de esta nota:</label>
+                    <textarea id="notaContenido" name="contenido" rows="4" required 
+                              placeholder="Ej: Se detuvo el desarrollo porque el cliente cambió los requerimientos..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeNotaRapidaModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Nota</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para importar datos -->
+    <div id="importarModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Importar Datos de Backup</h3>
+                <span class="close" onclick="closeImportarModal()">&times;</span>
+            </div>
+            
+            <div class="importar-content">
+                <div class="importar-info">
+                    <h4>📋 Instrucciones</h4>
+                    <ul>
+                        <li>Selecciona un archivo JSON de backup previamente exportado</li>
+                        <li>El archivo debe contener proyectos, actividades y notas</li>
+                        <li>⚠️ <strong>Advertencia:</strong> Esta acción reemplazará todos los datos actuales</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label for="archivoImportar">Seleccionar archivo JSON:</label>
+                    <input type="file" id="archivoImportar" accept=".json" class="file-input">
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <span id="fileName"></span>
+                        <span id="fileSize"></span>
+                    </div>
+                </div>
+
+                <div class="importar-preview" id="importarPreview" style="display: none;">
+                    <h4>📊 Vista Previa del Backup</h4>
+                    <div class="preview-stats" id="previewStats"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeImportarModal()">Cancelar</button>
+                    <button type="button" class="btn btn-warning" onclick="previsualizarImportar()" id="btnPrevisualizar">
+                        👁️ Previsualizar
+                    </button>
+                    <button type="button" class="btn btn-danger" onclick="importarDatos()" id="btnImportar" style="display: none;">
+                        ⚠️ Importar y Reemplazar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerta de carga cognitiva -->
+    <div id="cognitivaAlert" class="cognitiva-alert" style="display: none;">
+        <div class="cognitiva-content">
+            <span class="cognitiva-icon">⚠️</span>
+            <div class="cognitiva-text">
+                <strong>¡Alerta de Carga Cognitiva!</strong>
+                <span id="cognitivaMessage"></span>
+            </div>
+            <button class="cognitiva-close" onclick="closeCognitivaAlert()">&times;</button>
+        </div>
+    </div>
+
+    <script src="public/storage.js"></script>
+    <script src="public/script.js"></script>
+
+    <style>
+        /* Estilos adicionales para backup */
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+            min-width: auto;
+        }
+
+        .btn-warning {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d97706;
+        }
+
+        .btn-danger {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        .importar-content {
+            padding: 20px;
+        }
+
+        .importar-info {
+            background-color: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .importar-info h4 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+
+        .importar-info ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #78350f;
+        }
+
+        .importar-info li {
+            margin-bottom: 5px;
+        }
+
+        .file-input {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #d1d5db;
+            border-radius: 6px;
+            background-color: #f9fafb;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .file-input:hover {
+            border-color: #3b82f6;
+        }
+
+        .file-info {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f3f4f6;
+            border-radius: 4px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .importar-preview {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f9ff;
+            border: 1px solid #3b82f6;
+            border-radius: 6px;
+        }
+
+        .importar-preview h4 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .preview-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .stat-item {
+            background-color: white;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        /* Estilos existentes */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 15px 0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.2s ease;
+            min-width: 100px;
+        }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+
+        .panel-content .form-actions {
+            background-color: #f9fafb;
+            margin: 20px -15px -15px -15px;
+            padding: 15px;
+            border-top: 1px solid #e5e7eb;
+            border-radius: 0 0 8px 8px;
+        }
+
+        #createActivityPanel {
+            padding: 15px !important;
+        }
+
+        .collapsible-panel {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .panel-header {
+            background-color: #f3f4f6;
+            padding: 12px 15px;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .panel-header:hover {
+            background-color: #e5e7eb;
+        }
+
+        .panel-arrow {
+            transition: transform 0.2s ease;
+        }
+
+        .modal-large {
+            max-width: 800px;
+            width: 90%;
+        }
+
+        .modal-large .modal-content {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+
+    <script>
+        // Variables globales para importación
+        let datosImportar = null;
+
+        // Función para exportar datos
+        function exportarDatos() {
+            try {
+                // Verificar que LocalStorageManager esté disponible
+                if (typeof LocalStorageManager === 'undefined') {
+                    mostrarError('Error: LocalStorageManager no disponible');
+                    return;
+                }
+
+                // Exportar todos los datos
+                const datos = LocalStorageManager.exportData();
+                
+                // Crear el blob JSON
+                const blob = new Blob([JSON.stringify(datos, null, 2)], { 
+                    type: 'application/json' 
+                });
+                
+                // Crear URL para descarga
+                const url = URL.createObjectURL(blob);
+                
+                // Generar nombre de archivo con timestamp
+                const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+                const nombreArchivo = `devpulse-backup-${timestamp}.json`;
+                
+                // Crear enlace de descarga
+                const enlace = document.createElement('a');
+                enlace.href = url;
+                enlace.download = nombreArchivo;
+                enlace.style.display = 'none';
+                
+                // Agregar al DOM y hacer clic
+                document.body.appendChild(enlace);
+                enlace.click();
+                
+                // Limpiar
+                document.body.removeChild(enlace);
+                URL.revokeObjectURL(url);
+                
+                mostrarExito(`Datos exportados exitosamente: ${nombreArchivo}`);
+                
+                // Mostrar estadísticas
+                console.log('Estadísticas de exportación:', {
+                    proyectos: datos.projects.length,
+                    actividades: datos.activities.length,
+                    notas: datos.notes.length,
+                    tamaño: JSON.stringify(datos).length
+                });
+                
+            } catch (error) {
+                console.error('Error al exportar datos:', error);
+                mostrarError('Error al exportar los datos: ' + error.message);
+            }
+        }
+
+        // Función para mostrar modal de importar
+        function mostrarImportarModal() {
+            document.getElementById('importarModal').style.display = 'block';
+            resetearFormularioImportar();
+        }
+
+        // Función para cerrar modal de importar
+        function closeImportarModal() {
+            document.getElementById('importarModal').style.display = 'none';
+            resetearFormularioImportar();
+        }
+
+        // Función para resetear formulario de importar
+        function resetearFormularioImportar() {
+            document.getElementById('archivoImportar').value = '';
+            document.getElementById('fileInfo').style.display = 'none';
+            document.getElementById('importarPreview').style.display = 'none';
+            document.getElementById('btnPrevisualizar').style.display = 'inline-block';
+            document.getElementById('btnImportar').style.display = 'none';
+            datosImportar = null;
+        }
+
+        // Función para previsualizar importación
+        function previsualizarImportar() {
+            const archivoInput = document.getElementById('archivoImportar');
+            const archivo = archivoInput.files[0];
+            
+            if (!archivo) {
+                mostrarError('Por favor, selecciona un archivo JSON');
+                return;
+            }
+            
+            if (!archivo.name.endsWith('.json')) {
+                mostrarError('El archivo debe ser de tipo JSON');
+                return;
+            }
+            
+            // Mostrar información del archivo
+            document.getElementById('fileName').textContent = archivo.name;
+            document.getElementById('fileSize').textContent = formatFileSize(archivo.size);
+            document.getElementById('fileInfo').style.display = 'flex';
+            
+            // Leer el archivo
+            const lector = new FileReader();
+            lector.onload = function(e) {
+                try {
+                    const contenido = e.target.result;
+                    datosImportar = JSON.parse(contenido);
+                    
+                    // Validar estructura del archivo
+                    if (!validarEstructuraBackup(datosImportar)) {
+                        mostrarError('El archivo no tiene la estructura válida de backup de DevPulse');
+                        return;
+                    }
+                    
+                    // Mostrar vista previa
+                    mostrarVistaPrevia(datosImportar);
+                    
+                } catch (error) {
+                    console.error('Error al leer archivo:', error);
+                    mostrarError('Error al leer el archivo JSON: ' + error.message);
+                }
+            };
+            
+            lector.readAsText(archivo);
+        }
+
+        // Función para validar estructura del backup
+        function validarEstructuraBackup(datos) {
+            return datos && 
+                   typeof datos === 'object' &&
+                   Array.isArray(datos.projects) &&
+                   Array.isArray(datos.activities) &&
+                   Array.isArray(datos.notes);
+        }
+
+        // Función para mostrar vista previa
+        function mostrarVistaPrevia(datos) {
+            const stats = `
+                <div class="stat-item">
+                    <div class="stat-number">${datos.projects.length}</div>
+                    <div class="stat-label">Proyectos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${datos.activities.length}</div>
+                    <div class="stat-label">Actividades</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${datos.notes.length}</div>
+                    <div class="stat-label">Notas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">${formatFileSize(JSON.stringify(datos).length)}</div>
+                    <div class="stat-label">Tamaño</div>
+                </div>
+            `;
+            
+            document.getElementById('previewStats').innerHTML = stats;
+            document.getElementById('importarPreview').style.display = 'block';
+            document.getElementById('btnPrevisualizar').style.display = 'none';
+            document.getElementById('btnImportar').style.display = 'inline-block';
+        }
+
+        // Función para importar datos
+        function importarDatos() {
+            if (!datosImportar) {
+                mostrarError('No hay datos para importar');
+                return;
+            }
+            
+            // Confirmar importación
+            if (!confirm('⚠️ ESTÁS A PUNTO DE REEMPLAZAR TODOS LOS DATOS ACTUALES\n\n¿Estás seguro de que deseas continuar?\n\nEsta acción no se puede deshacer.')) {
+                return;
+            }
+            
+            try {
+                // Importar datos usando LocalStorageManager
+                const resultado = LocalStorageManager.importData(datosImportar);
+                
+                if (resultado) {
+                    mostrarExito('Datos importados exitosamente');
+                    closeImportarModal();
+                    
+                    // Recargar la vista actual
+                    if (vistaActual === 'activos') {
+                        cargarProyectosActivos();
+                    } else {
+                        cargarProyectosCerrados();
+                    }
+                    
+                    console.log('Importación completada:', {
+                        proyectos: datosImportar.projects.length,
+                        actividades: datosImportar.activities.length,
+                        notas: datosImportar.notes.length
+                    });
+                    
+                } else {
+                    mostrarError('Error al importar los datos');
+                }
+                
+            } catch (error) {
+                console.error('Error al importar datos:', error);
+                mostrarError('Error al importar los datos: ' + error.message);
+            }
+        }
+
+        // Función para formatear tamaño de archivo
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Función adicional para resetear el formulario de actividad
+        function resetActividadForm() {
+            document.getElementById('actividadForm').reset();
+        }
+
+        // Event listener para el input de archivo
+        document.addEventListener('DOMContentLoaded', function() {
+            const archivoInput = document.getElementById('archivoImportar');
+            if (archivoInput) {
+                archivoInput.addEventListener('change', function() {
+                    // Resetear vista previa cuando se cambia el archivo
+                    document.getElementById('importarPreview').style.display = 'none';
+                    document.getElementById('btnPrevisualizar').style.display = 'inline-block';
+                    document.getElementById('btnImportar').style.display = 'none';
+                    datosImportar = null;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

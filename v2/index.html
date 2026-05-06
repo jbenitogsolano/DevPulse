@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./public/w3.css">
+    <link rel="stylesheet" href="./public/index.css">
+</head>
+
+<body class="w3-light-grey">
+
+    <div class="w3-top">
+        <div class="w3-bar w3-blue-grey">
+            <button class="w3-bar-item w3-button" onclick="cargarProyectosActivos()">
+                📋 Activos
+            </button>
+            <button class="w3-bar-item w3-button" onclick="cargarProyectosCerrados()">
+                📁 Cerrados
+            </button>
+            <div class="w3-dropdown-hover">
+                <button class="w3-button">💾 Datos</button>
+                <div class="w3-dropdown-content w3-bar-block w3-card-4">
+                    <a href="#" class="w3-bar-item w3-button">📤 Exportar Datos</a>
+                    <a href="#" class="w3-bar-item w3-button">📥 Importar Datos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center;" class="w3-text-purple">
+        <h1 style="margin-bottom: 0px;">DevPulse</h1>
+        <p style="margin-top: 0px;">DevPulse is a project management tool that helps you manage your projects and tasks.
+        </p>
+    </div>
+
+    <div class="w3-container">
+        <div class="w3-card">
+            <!--  w3-xlarge w3-text-blue w3-margin-right -->
+            <div class="w3-padding">
+                <strong class="w3-xlarge w3-text-indigo" id="txtTitle">Proyectos Activos</strong>
+                <button class="w3-button w3-light-blue w3-small w3-right" onclick="nuevoProyecto()">
+                    + Nuevo Proyecto
+                </button>
+            </div>
+            <div class="w3-row-padding" id="listaProyectos"></div>
+        </div>
+    </div>
+
+    <div id="mdlFormProyecto" class="w3-modal">
+        <div class="w3-modal-content w3-card-4 w3-animate-zoom" style="max-width:600px">
+            <form class="w3-container w3-card-4 w3-light-grey" id="formProyecto">
+
+                <h3><span id="formNPTitle">Registra un nuevo proyecto </span><span
+                        onclick="closeModal('mdlFormProyecto');"
+                        class="w3-button w3-xlarge w3-hover-red w3-display-topright" title="Close Modal">&times;</span>
+                </h3>
+
+                <p>
+                    <label>Nombre</label>
+                    <input class="w3-input w3-border" name="formNPNombre" id="formNPNombre" type="text" required>
+                </p>
+                <p>
+                    <label>Descripción</label>
+                    <textarea class="w3-input w3-border" name="formNPDescripcion" id="formNPDescripcion"
+                        style="resize:none" required></textarea>
+                </p>
+                <p>
+                    <label for="formNPEstatus">Estatus</label>
+                    <select class="w3-select w3-border" name="formNPEstatus" id="formNPEstatus" required>
+                    </select>
+                </p>
+                <div class="w3-row">
+                    <div class="w3-half">
+                        <label>Tiempo asignado: <span id="formNPTiempoValue">0%</span></label>
+                        <input name="formNPTiempo" id="formNPTiempo" class="w3-input" type="range" min="0" max="100"
+                            value="0" required>
+                    </div>
+                    <div class="w3-half">
+                        <label>Desarrollo del Proyecto: <span id="formNPDesarrolloValue">0%</span></label>
+                        <input name="formNPDesarrollo" id="formNPDesarrollo" class="w3-input" type="range" min="0"
+                            max="100" value="0" required>
+                    </div>
+                </div>
+                <div class="w3-row">
+                    <div class="w3-half">
+                        <label for="editFechaInicio">Fecha de Inicio</label>
+                        <input class="w3-input" type="date" id="formNPFechaInicio" name="formNPFechaInicio" required>
+                    </div>
+                    <div class="w3-half">
+                        <label for="editFechaFin">Fecha de Fin</label>
+                        <input class="w3-input" type="date" id="formNPFechaFin" name="formNPFechaFin" required>
+                    </div>
+                </div>
+
+                <button class="w3-button w3-block w3-green w3-section w3-padding" type="submit">GUARDAR</button>
+                <input type="hidden" id="formNPId" name="formNPId">
+
+            </form>
+        </div>
+    </div>
+
+    <div id="mdlListaActiviades" class="w3-modal">
+        <div class="w3-modal-content w3-card w3-animate-zoom" style="max-width:600px">
+            <div class="w3-container w3-card w3-light-grey">
+                <h3>
+                    <span id="formLATitle">Lista de Actividades</span>
+                    <span onclick="closeModal('mdlListaActiviades');"
+                        class="w3-button w3-large w3-hover-red w3-display-topright" title="Close Modal">&times;</span>
+                </h3>
+                <button class="w3-button w3-light-blue w3-small w3-padding-small w3-margin-bottom" style="float: right;"
+                    onclick="nuevaTarea()">
+                    + Actividad
+                </button>
+                <br>
+                <br>
+                <div id="listaActividades" class="scroll-v">
+                    
+                </div>
+                <br>
+            </div>
+        </div>
+    </div>
+
+    <div id="mdlFormActividad" class="w3-modal">
+        <div class="w3-modal-content w3-card-4 w3-animate-zoom" style="max-width:600px">
+            <div class="w3-container w3-card-4 w3-light-grey">
+                <h3>
+                    <span id="formLATitle">Nueva Tarea</span>
+                    <span onclick="closeModal('mdlFormActividad');"
+                        class="w3-button w3-large w3-hover-red w3-display-topright" title="Close Modal">&times;</span>
+                </h3>
+                <br>
+                <form id="formActividad">
+                    <p>
+                        <label for="formAActividad">Actividad</label>
+                        <input class="w3-input w3-border" name="formAActividad" id="formAActividad" type="text"
+                            required>
+                    </p>
+                    <p>
+                        <label for="formADescripcion">Descripción</label>
+                        <textarea class="w3-input w3-border" name="formADescripcion" id="formADescripcion"
+                            style="resize:none" required></textarea>
+                    </p>
+                    <div class="w3-row">
+                        <div class="w3-half">
+                            <label for="formAEstatus">Estatus</label>
+                            <select class="w3-select w3-border" name="formAEstatus" id="formAEstatus" required>
+                            </select>
+                        </div>
+                        <div class="w3-half">
+                            <label for="formAPrioridad">Prioridad</label>
+                            <select class="w3-select w3-border" name="formAPrioridad" id="formAPrioridad" required>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="w3-button w3-block w3-green w3-section w3-padding" type="submit">GUARDAR</button>
+                    <input type="hidden" name="formAId" id="formAId">
+                    <input type="hidden" name="formAIdProyecto" id="formAIdProyecto">
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="./public/tarea.js"></script>
+    <script src="./public/proyecto.js"></script>
+    <script src="./public/index.js"></script>
+</body>
+
+</html>

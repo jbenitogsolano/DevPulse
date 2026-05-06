@@ -1,8 +1,0 @@
-Sprint 2: Gestión de Actividades y Cambio de Contexto
-
-"Genera el código para el Sprint 2, enfocado en la gestión del Nivel Micro y el control de contexto.
-* Actividades: Implementa una relación 1:N entre Proyecto y Actividades. Cada actividad debe tener una descripción y un estado (Enum: PENDIENTE, PROCESO, FINALIZADO, DETENIDO).
-* Backend: Desarrolla endpoints específicos para agregar, editar y eliminar actividades vinculadas a un proyecto.
-
-Context Switching: Implementa la lógica donde, al cambiar una actividad al estado 'DETENIDO' o cerrar la sesión, el sistema dispare un modal de notas rápidas que pregunte: '¿En qué te quedaste? Deja una nota para tu yo de mañana'.
-* Persistencia: Asegura que estas notas se guarden en la base de datos para recuperarlas al retomar el proyecto."
