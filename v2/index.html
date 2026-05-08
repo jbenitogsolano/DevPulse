@@ -115,8 +115,8 @@
                 </button>
                 <br>
                 <br>
-                <div id="listaActividades" class="scroll-v">
-                    
+                <div id="listaActividades" class="scroll-v w3-padding-small">
+
                 </div>
                 <br>
             </div>
@@ -164,6 +164,27 @@
         </div>
     </div>
 
+    <div id="mdlFormComentario" class="w3-modal">
+        <div class="w3-modal-content">
+            <div class="w3-container">
+                <span onclick="closeModal('mdlFormComentario')"
+                    class="w3-button w3-display-topright">&times;</span>
+                    
+                <strong style="margin-top: 8px;">Formulario de Comentario</strong>
+                <form id="formComentario">                    
+                    <p>
+                        <label for="formCNota">Nota:</label>
+                        <textarea class="w3-input w3-border" name="formCNota" id="formCNota"
+                            style="resize:none" required></textarea>
+                    </p>
+                    <button class="w3-button w3-block w3-green w3-section w3-padding" type="submit">GUARDAR</button>
+                    <input type="hidden" name="formACId" id="formACId">
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="./public/comentario.js"></script>
     <script src="./public/tarea.js"></script>
     <script src="./public/proyecto.js"></script>
     <script src="./public/index.js"></script>

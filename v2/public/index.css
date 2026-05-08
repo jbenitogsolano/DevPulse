@@ -1,25 +1,57 @@
 .card {
-    box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
 }
 
 .truncate-multi {
   display: -webkit-box;
-  -webkit-line-clamp: 2;           /* Number of lines to show */
+  -webkit-line-clamp: 2;
+  /* Number of lines to show */
   -webkit-box-orient: vertical;
-  overflow: hidden;                /* Required for clamping */
+  overflow: hidden;
+  /* Required for clamping */
   line-clamp: 2;
 }
 
 .truncate-single {
-  white-space: nowrap;      /* Keep text on one line */
-  overflow: hidden;         /* Hide text that overflows the container */
-  text-overflow: ellipsis;  /* Add the "..." indicator */
-  width: 200px;             /* A width or max-width is required */
+  white-space: nowrap;
+  /* Keep text on one line */
+  overflow: hidden;
+  /* Hide text that overflows the container */
+  text-overflow: ellipsis;
+  /* Add the "..." indicator */
+  width: 200px;
+  /* A width or max-width is required */
 }
 
 .scroll-v {
   width: 100%;
   height: 400px;
-  overflow-x: hidden; /* Hide horizontal scrollbar */
-  overflow-y: scroll; /* Add vertical scrollbar */
+  overflow-x: hidden;
+  /* Hide horizontal scrollbar */
+  overflow-y: scroll;
+  /* Add vertical scrollbar */
+}
+
+.padding-small {
+  padding: 4px 8px !important;
+}
+
+.padding-xs {
+  padding: 2px 4px !important;
+}
+
+.Pendiente {
+  border: 1px solid #767c7e !important;
+}
+
+.Proceso {
+  border: 1px solid #1dc20e81 !important;
+}
+
+.Revision {
+  border: 1px solid #e4fc60 !important;
+}
+
+.Cerrado {
+  border: 1px solid #ff4d4d !important;
 }

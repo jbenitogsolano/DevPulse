@@ -89,3 +89,10 @@ function getActividadesByProject(idProyecto) {
     const actividades = getActividades();
     return actividades.filter(task => task.idProyecto == idProyecto);
 }
+
+function updateTaskStatus(id, status) {
+    const actividades = getActividades();
+    const index = actividades.findIndex(task => task.id == id);
+    actividades[index].estatus = status;
+    localStorage.setItem(keyTarea, JSON.stringify(actividades));
+}
