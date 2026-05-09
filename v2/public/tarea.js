@@ -22,7 +22,7 @@ formActividad.addEventListener('submit', function (event) {
     console.log("All values:", data);
 
 
-    let idProyecto = Date.now();
+    let idTarea = Date.now();
     let fecha_actualizacion = null;
     let fecha_cierre = null;
     let fecha_creacion = null;
@@ -35,7 +35,7 @@ formActividad.addEventListener('submit', function (event) {
     }
 
     if (formActionActividad === 'edit') {
-        idProyecto = data.formAId;
+        idTarea = data.formAId;
         fecha_actualizacion = new Date().toISOString();
     }
 
@@ -44,7 +44,7 @@ formActividad.addEventListener('submit', function (event) {
     }
 
     const tarea = {
-        id: idProyecto,
+        id: idTarea,
         idProyecto: data.formAIdProyecto,
         fecha_creacion: fecha_creacion,
         fecha_actualizacion: fecha_actualizacion,
@@ -64,7 +64,7 @@ formActividad.addEventListener('submit', function (event) {
     if (formActionActividad === 'new') {
         actividades.unshift(tarea);
     } else if (formActionActividad === 'edit') {
-        const index = actividades.findIndex(task => task.id == idProyecto);
+        const index = actividades.findIndex(task => task.id == idTarea);
         actividades[index] = tarea;
     }
 
@@ -72,6 +72,7 @@ formActividad.addEventListener('submit', function (event) {
     localStorage.setItem(keyTarea, JSON.stringify(actividades));
     closeModal('mdlFormActividad');
     formActividad.reset();
+    window.location.search = "?tarea=" + data.formAIdProyecto;    
 });
 
 function getActividades() {

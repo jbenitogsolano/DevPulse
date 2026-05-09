@@ -6,6 +6,24 @@ console.log("TODO");
 
 var formActionProject = 'new';
 
+function validarParametroUrl() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const proyectoId = urlParams.get('tarea');
+    if (proyectoId) {
+        openModalActiviades(proyectoId);
+    }
+
+    // 1. Obtener la URL actual
+    let url = new URL(window.location.href);
+    // 2. Eliminar un parámetro específico
+    url.searchParams.delete('tarea');
+    // 3. Actualizar la URL sin recargar
+    window.history.replaceState({}, document.title, url.toString());
+
+}
+
+validarParametroUrl();
+
 function cargarEstadosProyecto() {
     for (const state of PROJECT_STATES.ALL) {
         const option = document.createElement('option');

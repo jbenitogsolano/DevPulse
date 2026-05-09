@@ -49,6 +49,7 @@ formProyecto.addEventListener('submit', function (event) {
     localStorage.setItem(keyProyectos, JSON.stringify(proyectos));
     closeModal('mdlFormProyecto');
     formProyecto.reset();
+    location.reload();
 });
 
 function getProyectos() {
