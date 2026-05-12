@@ -86,7 +86,7 @@ function cargarProyectosActivos() {
         console.log("Proyecto:", proyecto);
         html += `<div class="w3-col s12 m6 l4">
                     <div class="card w3-margin-bottom">
-                        <header class="w3-container w3-blue">
+                        <header class="w3-container ${getColorCardProject(proyecto.estado)}">
                             <div id="project-title" style="font-size: 1.5em;">${proyecto.nombre}</div>
                             <div class="truncate-multi" id="project-description" style="font-size: 1em;">
                                 ${proyecto.descripcion}
@@ -95,7 +95,7 @@ function cargarProyectosActivos() {
 
                         <div class="w3-container w3-padding">
                             <div>
-                                <span class="w3-tag w3-teal">${proyecto.estado}</span>
+                                <span class="w3-tag ${getColorCardProject(proyecto.estado)}">${proyecto.estado}</span>
                                 <!-- span class="w3-text-pink"
                                     style="border: 1px solid pink; padding: 2px 5px; border-radius: 3px;">
                                     En tiempo
@@ -104,10 +104,10 @@ function cargarProyectosActivos() {
 
                             <div class="w3-row w3-margin-top w3-margin-bottom">
                                 <div class="w3-col s6 m6 l6">
-                                    📅 Inicio: ${proyecto.fecha_inicio}
+                                    📅 Inicio: <small> ${proyecto.fecha_inicio}</small>
                                 </div>
                                 <div class="w3-col s6 m6 l6">
-                                    🎯 Fin: ${proyecto.fecha_fin}
+                                    🎯 Fin: <small> ${proyecto.fecha_fin}</small>
                                 </div>
                             </div>
 
@@ -124,8 +124,8 @@ function cargarProyectosActivos() {
                             <br>
                         </div>
 
-                        <footer class="w3-container w3-blue w3-padding">
-                            <button class="w3-button  w3-teal"  onclick="openModalActiviades(${proyecto.id}, true)">
+                        <footer class="w3-container  ${getColorCardProject(proyecto.estado)} w3-padding">
+                            <button class="w3-button w3-light-green"  onclick="openModalActiviades(${proyecto.id}, true)">
                                 📋 Actividades <span class="w3-badge w3-red w3-small" id="activeComments${proyecto.id}">8</span>
                             </button>
                             <button class="w3-button  w3-green" style="float: right;" onclick="editarProyecto(${proyecto.id})">
@@ -140,6 +140,18 @@ function cargarProyectosActivos() {
     for (const proyecto of proyectos) {
         contarActividadesActivasPorOroyecto(proyecto.id);
     }
+}
+
+function getColorCardProject(estatus) {
+
+    // 'Baja', 'Media', 'Alta', 'Urgente'
+
+    if (estatus=='Soporte' || estatus == 'Alta') return 'w3-pink';
+    else if (estatus=='Cerrado' || estatus == 'Urgente') return 'w3-red';
+    else if (estatus=='Revision') return 'w3-teal';
+    else if (estatus=='En Proceso' || estatus == 'Media') return 'w3-indigo';
+    else return 'w3-light-blue';
+    
 }
 
 cargarProyectosActivos();
@@ -202,7 +214,7 @@ function cargarProyectosCerrados() {
         console.log("Proyecto:", proyecto);
         html += `<div class="w3-col s12 m6 l4">
                     <div class="card w3-margin-bottom">
-                        <header class="w3-container w3-blue">
+                        <header class="w3-container w3-red">
                             <div id="project-title" style="font-size: 1.5em;">${proyecto.nombre}</div>
                             <div class="truncate-multi" id="project-description" style="font-size: 1em;">
                                 ${proyecto.descripcion}
@@ -224,7 +236,7 @@ function cargarProyectosCerrados() {
                             </div>
                         </div>
 
-                        <footer class="w3-container w3-blue w3-padding">
+                        <footer class="w3-container w3-red w3-padding">
                             <button class="w3-button  w3-teal" onclick="openModalActiviades(${proyecto.id}, false)">
                                 📋 Actividades <span class="w3-badge w3-red w3-small">8</span>
                             </button>
@@ -289,6 +301,7 @@ function cerrarTarea(idActividad) {
         console.log("Cerrar tarea:", idActividad);
         updateTaskStatus(idActividad, 'Cerrado');
         document.getElementById('btnCerrar' + idActividad).classList.add('w3-hide');
+        document.getElementById(`estatusTarea${idActividad}`).value = 'Cerrado';
     }
 }
 
@@ -320,7 +333,7 @@ function cargarActiviadesPorProyecto(idProyecto) {
                                 <option value="Revision">Revision</option>
                                 <option value="Cerrado">Cerrado</option>
                             </select>
-                            <span class="w3-tag w3-blue">${actividad.prioridad}</span>
+                            <span class="w3-tag ${getColorCardProject(actividad.prioridad)}">${actividad.prioridad}</span>
                             <button id="btnCerrar${actividad.id}" class="w3-btn w3-deep-orange w3-padding-small ${(actividad.estatus == 'Cerrado') ? 'w3-hide' : ''}"
                                 style="float: right; padding: 0px 4px !important; border-radius: 4px;"
                                 onclick="cerrarTarea(${actividad.id})">
